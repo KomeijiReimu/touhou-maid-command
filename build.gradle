@@ -1,0 +1,52 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.95'
+}
+
+group = 'dev.komeiji'
+version = providers.gradleProperty('mod_version').get()
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven { url = uri('https://api.modrinth.com/maven') }
+        }
+        filter {
+            includeModule('maven.modrinth', 'touhou-little-maid')
+            includeModule('maven.modrinth', 'true-power-of-maid')
+            includeModule('maven.modrinth', 'slashblade-resharped')
+        }
+    }
+}
+
+neoForge {
+    version = '21.1.228'
+    mods {
+        maid_command { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    implementation 'maven.modrinth:touhou-little-maid:OWz8ZVwo'
+    compileOnly 'maven.modrinth:true-power-of-maid:2P4fX6Gg'
+    compileOnly 'maven.modrinth:slashblade-resharped:uXPc64zC'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('processResources', ProcessResources) {
+    inputs.property('mod_version', version)
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand(mod_version: project.version)
+    }
+}
+
+tasks.named('jar', Jar) {
+    from('LICENSE') {
+        into 'META-INF'
+    }
+}
