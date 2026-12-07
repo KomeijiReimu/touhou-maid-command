@@ -1,77 +1,76 @@
 # 车万女仆：指哪打哪（TLM: Maid Command）
 
-**[English](README.en.md)**
+[English](README.en.md)
 
-瞄准目标，按两次 **G**，让自己的战斗女仆一起攻击它。这是车万女仆（Touhou Little Maid）的附属模组，女仆沿用当前任务的武器和招式。
+[车万女仆（Touhou Little Maid）](https://modrinth.com/mod/touhou-little-maid)的 NeoForge 附属模组。瞄准目标按两下 **G**，就能让身边工作中的战斗女仆一起集火，沿用她们原本的武器、走位和招式。
 
 ## 安装
 
-需要 **Minecraft 1.21.1**、**Java 21** 和 **NeoForge 21.1.228 或更新的 21.1.x 版本**。
+需要 **Minecraft 1.21.1**、**NeoForge 21.1.228+（21.1.x）**、**Java 21** 与 **[车万女仆 1.5.4+](https://modrinth.com/mod/touhou-little-maid/version/OWz8ZVwo)**。
 
 1. 从 [v0.0.2 Release](https://github.com/KomeijiReimu/touhou-maid-command/releases/tag/v0.0.2) 下载 `touhou-maid-command-0.0.2.jar`。
-2. 下载 **车万女仆 1.5.4 或更新版本（Minecraft 1.21.1、NeoForge）**，例如 [Modrinth 上的 1.5.4](https://modrinth.com/mod/touhou-little-maid/version/OWz8ZVwo)。
-3. 把两个模组 JAR 放进 `mods/`。多人游戏中，服务端和每位玩家的客户端都要安装这两个模组。
+2. 将本模组与车万女仆一起放进 `mods/`。多人联机时，服务端和所有客户端都要安装。
 
-## 下达集火指令
+## 使用方法
 
-给女仆配好武器，切到相应的战斗模式，在她的工作时段下令。
+给女仆配好武器、切到战斗模式，在她的工作时段下令即可。默认按键为 **G** 和 **H**，可在 **选项 → 控制 → 按键绑定 → Maid Command** 中修改。
 
-**选中。** 瞄准无遮挡的目标按 **G**。暖黄色虚线角框表示目标已选中，等待确认。你可以选中普通中立生物；女仆不能作为集火目标。
+### 1. 选中目标
 
-![猪身上的暖黄色角框，HUD 提示再按 G 确认](docs/images/select.png)
+瞄准视线内没有遮挡的目标按 **G**，目标周围会出现暖黄色虚线角框。
 
-**确认。** 在 **5 秒内**再按 **G**，无需重新瞄准。黄框在墙后也可见，但确认时你与目标之间须无遮挡，目标也须仍在同一维度和选择距离内。至少一名女仆能接令，才会锁定目标，角框变为珊瑚色实线。
+![选中目标](docs/images/select.png)
 
-![集火击杀猪的瞬间，HUD 显示「女仆：1」，下方提示「集火目标已死亡。」](docs/images/attack.png)
+### 2. 确认集火
 
-**切换或取消。** 瞄准新目标按 **G**，再按 **G** 确认。切换成功前，原锁定保留。有待确认目标时，**H** 只取消本次选择；否则 **H** 解除锁定，女仆仍按原任务自主作战。
+**5 秒内**再按 **G**，有女仆接令，黄框就会变成珊瑚色实线。第二下可以移开准星，目标仍要在选择距离内，也不能隔着墙确认。锁定之后，就算它躲到墙后，你也能看见标记。其他玩家看不见。
 
-![另一条指令被取消后，角框消失，画面提示「已取消集火指令」](docs/images/cancel.png)
+![一名女仆集火，画面下方提示目标已死亡](docs/images/attack.png)
 
-两个按键均可在「选项 → 控制 → 按键绑定 → Maid Command」中改绑。战斗图中的鼠标按键 5 是自定义取消键，默认为 **H**。
+*截图中把取消键改绑成了鼠标按键 5。*
 
-### 锁定与参战
+### 3. 切换或取消
 
-角框和集火 HUD 仅下令者可见。已锁定的目标移到墙后，锁定保留，角框仍可见。目标移出屏幕或客户端停止跟踪它时，只隐藏角框。目标对你隐身或被服务端卸载时，锁定解除。
+- **切换目标**：瞄准新目标按两次 **G**。切换成功前，原来的锁定还在。
+- **取消指令**：有待确认目标时，按 **H** 只撤销这次选择，保留当前锁定；否则直接解除锁定，女仆恢复自主作战。
 
-你可以锁定车万女仆攻击列表中标为友方的生物。例如，女仆默认不会主动攻击村民，但你选中村民并确认锁定后，持普通剑的近战女仆可以接令攻击它。默认战斗任务仍保护有主的宠物，例如驯服的狼和猫。
+![取消集火指令](docs/images/cancel.png)
 
-只有你名下、在当前维度已加载且正在工作的战斗女仆能接令。被主人命令坐在原地、正在睡觉或被拴住的女仆会被跳过。每名女仆按自己的战斗任务判断装备和攻击范围。
+女仆传送回你身边，目标还锁着。看到「等待女仆接令」时，可以带她靠近些；原先接令的女仆能打到目标后会继续。你自己离目标超过 **96 格**，持续 **5 秒**，才会因为走得太远解除锁定。
 
-确认指令时确定本次参战名单，之后不再加入新成员。女仆传送回主人身边时暂停集火，条件合适后可重新加入这次攻击。暂时无人能攻击时，HUD 显示「等待女仆接令」；名单内所有女仆都永久离场时，锁定解除。
+像图里的猪、村里的村民，也可以选。女仆不能作为目标，默认战斗任务仍会保护有主的狼和猫。
 
-目标选择距离只在选中和确认时生效。锁定后，你与目标的距离连续 **5 秒超过 96 格**，指令才会因距离解除。
+## 模组兼容与 PvP
 
-## 服务端设置
+- **自带战斗任务**：近战、弓、弩、三叉戟和弹幕直接适用，攻击动作和伤害结算仍由原任务与武器处理。
+- **枪械与载具**：支持 **TaCZ** 与 **Superb Warfare**。持枪女仆步行、坐坐垫或骑扫帚都可以接令；使用载具自带武器时，女仆需要坐在对应的武器位上，且载具会读取她的攻击目标。
+- **拔刀剑**：持 [SlashBlade: Resharped](https://modrinth.com/mod/slashblade-resharped) 的女仆可直接走近战任务；搭配 [TLM: True POWER](https://modrinth.com/mod/true-power-of-maid) 时，独立的拔刀剑模式沿用它自己的装备与范围判定。拔刀剑的实体黑名单默认包含村民，受其限制的招式不会命中村民。
+- **玩家目标**：默认关闭。需要同时开启服务器 PvP 与 `allowPlayerTargets`；选中同队玩家还需开启队伍友伤，武器和任务自带的队友保护仍然生效。用拔刀剑集火玩家时，还需在 `slashblade-common.toml` 中启用 `pvp_enable`。
 
-进入世界后，在聊天栏输入 `/maidcommand settings`，或从「模组列表 → Maid Command → 配置」打开设置。Configured 替换菜单入口时，用命令打开。
+自定义战斗任务的适配说明见 [战斗任务接入](docs/combat-adapters.md)。
 
-单机和局域网游戏中，只有存档所有者可以修改设置，是否允许作弊不改变这项权限。独立服务器上，只有 4 级 OP 可以修改设置。点击「保存」后，设置会写入服务端配置文件并立即生效。
+## 服务端配置
 
-| 设置 | 默认值 | 作用 |
+进入世界后输入 `/maidcommand settings`，或打开 **模组列表 → Maid Command → 配置**。单机和局域网由房主修改，独立服务器需要 **4 级 OP**。保存后立即生效。
+
+| 配置项 | 默认值 | 说明 |
 | --- | --- | --- |
-| `allowPlayerTargets` | `false` | 允许将玩家选为目标，受服务端 PvP 和队伍规则限制。 |
-| `selectionRange` | `24` | 从玩家眼睛位置起算，可选中或确认目标的最远距离。可设为 **3–64 格**。 |
+| `allowPlayerTargets` | `false` | 允许选中玩家（受服务器 PvP 和队伍规则限制）。 |
+| `selectionRange` | `24` | 选中和确认目标的最远距离，从玩家眼睛起算，范围 **3–64 格**。 |
 
-服务端也可直接编辑 `config/maid_command-server.toml`；在存档的 `serverconfig/` 下放置同名文件可单独配置该存档。
-
-## 战斗方式与兼容性
-
-- **女仆战斗任务：** 指令指定攻击目标，近战、弓、弩、三叉戟和弹幕的动作仍由原任务执行，伤害由武器照常结算。
-- **枪械与载具：** 无论是步行、坐在坐垫上，还是骑着扫帚，女仆都可以用手里的 TaCZ 或 Superb Warfare 枪械接同样的集火指令，走位和开火由原任务控制。要改用载具自带的武器，女仆须处在对应的武器席位，且载具能读取她的攻击目标。
-- **拔刀剑：** 持[拔刀剑（SlashBlade:Resharped）](https://modrinth.com/mod/slashblade-resharped)的女仆可以使用近战任务。[车万女仆：真正的力量（TLM: True POWER）](https://modrinth.com/mod/true-power-of-maid)提供的独立拔刀剑模式沿用该任务的装备和攻击范围判定。拔刀剑的目标黑名单默认包含村民，受该名单限制的招式即使在锁定后也不会命中村民。
-- **玩家目标：** 选中并锁定玩家须开启服务器 PvP 和 `allowPlayerTargets`；同队玩家只有在本队开启友伤后才能选中。锁定后，武器或战斗任务自身的队友免伤规则仍然生效。使用拔刀剑集火玩家，还须在 `slashblade-common.toml` 中启用 `pvp_enable`（默认关闭）。
-
-开发者可参阅[战斗任务接入](docs/combat-adapters.md)。
+也可以直接编辑 `config/maid_command-server.toml`；在存档的 `serverconfig/` 下放置同名文件可覆盖单个存档的设置。
 
 ## 从源码构建
 
-使用 **JDK 21**。在 [master 分支](https://github.com/KomeijiReimu/touhou-maid-command/tree/master) 页面选择「Code → Download ZIP」。解压后，在项目根目录执行：
+需要 **JDK 21**：
 
-- Linux / macOS：`./gradlew build`
-- Windows（命令提示符）：`gradlew.bat build`
+```bash
+git clone https://github.com/KomeijiReimu/touhou-maid-command.git
+cd touhou-maid-command
+./gradlew build
+```
 
-模组 JAR 输出到 `build/libs/`。
+Windows 使用 `gradlew.bat build`。构建产物位于 `build/libs/`。
 
 ## 许可证
 
